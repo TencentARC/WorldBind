@@ -1,0 +1,11 @@
+{
+  "_class_name": "helios.scheduler.flow_match_ucpe.FlowMatchScheduler",
+  "condition_dtype": "bfloat16",
+  "extra_one_step": true,
+  "grid_dtype": "float32",
+  "num_train_timesteps": 1000,
+  "set_timesteps_training": true,
+  "shift": 5.0,
+  "sigma_min": 0.0,
+  "use_dynamic_shifting": false
+}

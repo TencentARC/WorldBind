@@ -1,0 +1,29 @@
+data_config:
+  single_height: 384
+  single_width: 640
+  identity_memory_slots: 4
+
+model_config:
+  subfolder: transformer
+  lora_layers: all-linear
+  lora_rank: 128
+  lora_alpha: 128.0
+  lora_exclude_modules: [down, up]
+  camera_condition: relray_absmap
+  adaptation_method: parallel
+  attn_compress: 8
+  use_memory_mask_channel: false
+  memory_inject_mode: concat
+
+validation_config:
+  validation_latent_window_size: [9]
+
+training_config:
+  memory_size: 4
+  has_multi_term_memory_patch: true
+  zero_history_timestep: true
+  guidance_cross_attn: true
+  history_scale_mode: per_head
+  vae_decode_type: default
+  is_enable_stage2: false
+  is_train_dmd: false

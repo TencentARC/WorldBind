@@ -1,0 +1,225 @@
+# UCPE camera-control experiment ported from:
+# good_ucpe_memory_from_fp32old_ckpt2000_drop_t2v04_v2v04_noi2v_64g_bs4_osp_only_20260515_191713
+# Only the UCPE adapter and random-chunk data contract are migrated. The
+# optimizer, scheduler, flow loss and Accelerate/DeepSpeed stack remain Helios.
+output_dir: ${oc.env:UCPE_RUN_ROOT,./runs/base}
+logging_dir: logs
+seed: 43
+
+
+report_to:
+  tracker_name: Helios-memory-camera
+  wandb_name: ${oc.env:UCPE_RUN_ID,stage_1_post_ucpe_camera}
+  report_to: wandb
+
+
+data_config:
+  # ---- Base ----
+  use_shuffle: true
+  pin_memory: true
+  # UCPE samples derive random chunks from dataset.set_epoch(). Persistent
+  # worker copies would not observe later epoch updates, so this is the one
+  # required dataloader deviation from the Helios reference experiment.
+  persistent_workers: false
+  force_rebuild: true
+  single_res: true
+  single_height: 384
+  single_width: 640
+  dataloader_num_workers: 8
+  prefetch_factor: 2
+  caption_dropout_p: 0
+  id_token: ""
+  instance_data_root: []
+  # ---- Stage 1 ----
+  use_stage1_dataset: true
+  # ---- UCPE random-chunk camera dataset ----
+  use_ucpe_random_chunk_dataset: true
+  data_source: osp_istock_feature
+  osp_istock_feature_root: null
+  osp_istock_valid_chunk_indices_json: null
+  osp_istock_train_rand_pool_path: null
+  osp_istock_train_i2v_pool_path: null
+  osp_istock_max_chunk_delta_t: 10.0
+  da3_intrinsics_strategy: scene_fov_center_principal_point
+  feature_val_holdout_size: 0
+  default_xi: 0.0
+  first_chunk_i2v_ratio: 0.0
+  random_chunk_seed: 42
+
+
+model_config:
+  # ---- Path ----
+  pretrained_model_name_or_path: ${oc.env:HELIOS_BASE_MODEL_DIR}
+  transformer_model_name_or_path: ${oc.env:HELIOS_MEMORY_TRANSFORMER_DIR}
+  subfolder: transformer
+  load_checkpoints_custom: false
+  # load_model_path:
+  load_dcp: false
+  # load_dcp_path:
+  # ---- Vae ----
+  upcast_vae: true
+  enable_slicing: false
+  enable_tiling: false
+  # ---- Lora ----
+  lora_rank: 128
+  lora_alpha: 128.0
+  lora_dropout: 0.0
+  lora_layers: null
+  # lora_target_modules:
+  #   - to_k
+  #   - to_q
+  #   - to_v
+  #   - to_out.0
+  #   - ffn.net.0.proj
+  #   - ffn.net.2
+  lora_exclude_modules:
+    - down
+    - up
+  # ---- Other ----
+  train_norm_layers: false
+  # ---- UCPE camera adapter ----
+  camera_condition: relray_absmap
+  adaptation_method: parallel
+  attn_compress: 8
+  camera_translation_scale: 1.0
+  ucpe_adapter_init_ckpt_path: null
+  train_ucpe_only: true
+
+
+validation_config:
+  validation_steps: 500
+  validation_height: 384
+  validation_width: 640
+  validation_max_num_frames: 99
+  validation_prompts:
+    - "A third-person trailing gameplay-like view follows a majestic blue Amazonian parrot as it flies high through the vibrant Amazon rainforest on a beautiful clear sunny day. Sunlight dapples through the canopy, rays of light fall across the river below, and ahead a large ancient stone temple ruin emerges from a clearing, overgrown with vines, foliage, and dense lush jungle."
+  validation_images: null
+  validation_camera_pose: null
+  validation_camera_x_fov: 100.0
+  validation_camera_xi: 0.0
+  validation_camera_restart_each_chunk: false
+  validation_camera_translation_scale: 1.0
+  validation_seed: 42
+  validation_fps: 24
+  validation_image_noise_sigma_min: 0.111
+  validation_image_noise_sigma_max: 0.135
+  validation_guidance_scale: 5.0
+  validation_latent_window_size:
+    - 9
+  num_validation_videos: 1
+  num_inference_steps: 50
+  first_step_valid: true
+  run_final_validation: true
+  # ---- Dynamic Shifting ----
+  use_dynamic_shifting: true
+  time_shift_type: "exponential"  # ["exponential", "linear"]
+
+
+training_config:
+  # ---- Environment ----
+  allow_tf32: false
+  gradient_checkpointing: true
+  enable_xformers_memory_efficient_attention: false
+  enable_npu_flash_attention: false
+  upcast_before_saving: false
+  offload: false
+  mixed_precision: "bf16"
+  # ---- Training Resource ----
+  max_train_steps: 1000000
+  train_batch_size: 4
+  gradient_accumulation_steps: 1
+  checkpointing_steps: 500
+  resume_from_checkpoint: latest
+  save_checkpoints_custom: false
+  # ---- Optimizer ----
+  learning_rate: 5e-5
+  lr_scheduler: "constant"
+  lr_warmup_steps: 500
+  optimizer: "adamw"
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 1e-04
+  adam_epsilon: 1e-08
+  max_grad_norm: 1.0
+  weighting_scheme: "logit_normal"  # ["sigma_sqrt", "logit_normal", "mode", "cosmap", "none"]
+  logit_mean: 0.0
+  logit_std: 1.0
+  mode_scale: 1.29
+  # ---- Dynamic Shifting Parameters ----
+  use_dynamic_shifting: false
+  time_shift_type: "exponential"  # ["exponential", "linear"]
+  base_seq_len: 256
+  max_seq_len: 4096
+  base_shift: 0.5
+  max_shift: 1.15
+  # ---- VAE Decode Parameters ----
+  vae_decode_type: "default"
+  # ---- EMA Parameters ----
+  use_ema: false
+  use_ema_validation: false
+  ema_decay: 0.999
+  ema_start_step: 250
+  ema_zero3_port: 10543
+  ema_deepspeed_config_file: "scripts/accelerate_configs/zero3.json"
+  # ---- Stage 1 Parameters ----
+  is_enable_stage1: true
+  memory_size: 4
+  history_sizes:
+    - 2
+    - 1
+  latent_window_size:
+    # - 12
+    # - 10
+    - 9
+    # - 8
+    # - 6
+    # - 5
+    # - 4
+    # - 3
+    # - 2
+    # - 1
+  is_random_drop: true
+  random_drop_i2v_ratio: 0.0
+  random_drop_first_chunk_i2v_ratio: 0.0
+  random_drop_v2v_ratio: 0.4
+  random_drop_t2v_ratio: 0.4
+  # 
+  corrupt_model_input: false
+  corrupt_mode_model_input: "noise"
+  corrupt_mode_prob_model_input: 0.9
+  is_frame_independent_corrupt_model_input: true
+  is_chunk_independent_corrupt_model_input: false
+  noise_corrupt_ratio_model_input: 0.33333333333333
+  noise_corrupt_clean_prob_model_input: 0.1
+  downsample_min_corrupt_ratio_model_input: 0.9
+  downsample_max_corrupt_ratio_model_input: 1.0
+  corrupt_history: true
+  corrupt_mode_history: "noise"
+  corrupt_mode_prob_history: 0.9
+  is_frame_independent_corrupt_history: true
+  is_chunk_independent_corrupt_history: false
+  noise_corrupt_ratio_history_short: 0.33333333333333
+  noise_corrupt_ratio_history_mid: 0.33333333333333
+  noise_corrupt_ratio_history_long: 0.33333333333333
+  noise_corrupt_clean_prob_history: 0.1
+  downsample_min_corrupt_ratio_history: 0.9
+  downsample_max_corrupt_ratio_history: 1.0
+  is_add_saturation: true
+  saturation_ratio_min: 0.3
+  saturation_ratio_max: 1.7
+  saturation_ratio_clean_prob: 0.1
+  # 
+  is_amplify_history: false
+  history_scale_mode: "per_head"
+  # 
+  is_train_full_patch_embedding: false
+  is_train_lora_patch_embedding: false
+  has_multi_term_memory_patch: true
+  is_train_full_multi_term_memory_patchg: false
+  is_train_lora_multi_term_memory_patchg: false
+  zero_history_timestep: true
+  guidance_cross_attn: true
+  restrict_self_attn: false
+  is_train_restrict_lora: false
+  restrict_lora: false
+  restrict_lora_rank: 128

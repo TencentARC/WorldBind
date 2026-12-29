@@ -1,0 +1,85 @@
+# Uses precomputed identity-surfel memory4 for DL3DV training.
+# Merge after stage_1_post_ucpe_camera.yaml. RepEncoder stays attached for
+# checkpoint compatibility, but the identity_precomputed backend supplies the memory.
+# The DL3DV split holds out test scenes and validation videos.
+
+output_dir: ${oc.env:HELIOS_3D_RUN_ROOT}
+logging_dir: logs
+seed: 43
+
+report_to:
+  tracker_name: Helios-memory-camera-3drepresentation
+  wandb_name: ${oc.env:HELIOS_3D_RUN_ID,stage_1_identity_v1_dl3dv_8g}
+  report_to: wandb
+
+data_config:
+  data_source: dl3dv_feature
+  dl3dv_feature_root: ${oc.env:DL3DV_FEATURE_ROOT,null}
+  dl3dv_camera_json_root: null
+  dl3dv_valid_chunk_indices_json: null
+  dl3dv_max_chunk_delta_t: 5.0
+  feature_val_holdout_size: 0
+  use_lagernvs_memory_contract: true
+  lagernvs_sampling_mode: dl3dv_only
+  lagernvs_dl3dv_sampling_weight: null
+  lagernvs_osp_sampling_weight: null
+  lagernvs_target_slots: [2, 4, 6, 8]
+  dl3dv_record_max_retries: 32
+  first_chunk_i2v_ratio: 0.0
+  memory_backend: identity_precomputed
+  identity_memory_root: ${oc.env:IDENTITY_MEMORY_ROOT,null}
+  dl3dv_split_json: scripts/training/splits/dl3dv_identity_split_v1.json
+  dl3dv_split_role: train
+
+model_config:
+  pretrained_model_name_or_path: ${oc.env:HELIOS_BASE_MODEL_DIR}
+  transformer_model_name_or_path: ${oc.env:HELIOS_MEMORY_TRANSFORMER_DIR}
+  load_checkpoints_custom: true
+  load_model_path: ${oc.env:HELIOS_WARMSTART_DIR}
+  train_ucpe_only: false
+  lora_layers: all-linear
+  lora_rank: 128
+  lora_alpha: 128.0
+  ucpe_adapter_init_ckpt_path: null
+
+  repencoder_enabled: true
+  repencoder_trainable: false
+  repencoder_checkpoint_path: ${oc.env:REPENCODER_CHECKPOINT_DIR}
+  repencoder_checkpoint_sha256: null
+
+validation_config:
+  validation_prompts: null
+  first_step_valid: true
+  run_final_validation: false
+  validation_steps: 500
+  dl3dv_validation_num_videos: ${oc.decode:${oc.env:DL3DV_VAL_VIDEOS,4}}
+  dl3dv_validation_num_chunks: 3
+  dl3dv_validation_memory_modes: [identity, repencoder_gt]
+
+training_config:
+  max_train_steps: 1000000
+  train_batch_size: 1
+  gradient_accumulation_steps: 1
+  checkpointing_steps: 500
+  checkpoint_at_step_zero: false
+  resume_from_checkpoint: latest
+  learning_rate: 3e-5
+  lagernvs_learning_rate: null
+  scale_lr: false
+  lr_scheduler: constant_with_warmup
+  lr_warmup_steps: 500
+  optimizer: adamw
+  use_8bit_adam: false
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.01
+  adam_epsilon: 1e-8
+  max_grad_norm: null
+  weighting_scheme: ucpe_success
+  use_dynamic_shifting: false
+  use_ema: false
+  is_random_drop: true
+  random_drop_i2v_ratio: 0.0
+  random_drop_first_chunk_i2v_ratio: 0.0
+  random_drop_t2v_ratio: 0.4
+  random_drop_v2v_ratio: 0.4

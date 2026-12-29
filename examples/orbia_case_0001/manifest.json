@@ -1,0 +1,21 @@
+{
+  "schema": "worldbind.cases.v1",
+  "resolution": [
+    640,
+    384
+  ],
+  "cases": [
+    {
+      "case_id": "case_0001",
+      "image_path": "images/case_0001.png",
+      "prompt_path": "prompts/case_0001.txt",
+      "prompt": "An outdoor terrace features a wooden picnic table with attached benches, marked with a yellow label reading \"FASS 23\". The furniture is situated on a tiled floor, adjacent to a planter containing green vegetation. A metal railing runs along the perimeter of the terrace, separating the paved area from a view of a white building and dense trees in the distance. The environment is illuminated by natural daylight, highlighting the textures of the wood and tiles.",
+      "assigned_track": "orbia_short",
+      "assigned_protocol": "peek_occlude_retract",
+      "assigned_protocol_name": "peek_occlude_retract",
+      "assigned_source_case_id": "case_0001",
+      "assigned_horizon_frames": 357,
+      "assigned_trajectory_file": "trajectories/case_0001.npz"
+    }
+  ]
+}

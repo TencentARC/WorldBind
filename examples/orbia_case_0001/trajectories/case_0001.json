@@ -1,0 +1,56 @@
+{
+  "case_id": "case_0001",
+  "parent_case_id": null,
+  "source": "Self-recorded",
+  "template": "peek_occlude_retract",
+  "frame_count": 357,
+  "fps": 16,
+  "pose_unit": "DA3_estimated_unit",
+  "intrinsics": {
+    "K": [
+      [1085.7466827876983, 0.0, 640.0],
+      [0.0, 1067.8167898995537, 360.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "width": 1280,
+    "height": 720
+  },
+  "events": {
+    "q0": {
+      "frame_index": 0,
+      "timestamp_s": 0.0
+    },
+    "qe1": {
+      "frame_index": 178,
+      "timestamp_s": 11.125
+    },
+    "w1": {
+      "frame_index": 89,
+      "timestamp_s": 5.5625
+    },
+    "w2": {
+      "frame_index": 178,
+      "timestamp_s": 11.125
+    },
+    "qc_first": {
+      "frame_index": 89,
+      "timestamp_s": 5.5625
+    },
+    "qc_revisit": {
+      "frame_index": 267,
+      "timestamp_s": 16.6875
+    },
+    "q0_return": {
+      "frame_index": 356,
+      "timestamp_s": 22.25
+    }
+  },
+  "revisit_pairs": {
+    "C": {
+      "first_event": "qc_first",
+      "revisit_event": "qc_revisit",
+      "first_frame_index": 89,
+      "revisit_frame_index": 267
+    }
+  }
+}
