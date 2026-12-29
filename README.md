@@ -41,6 +41,7 @@
 
 ## 🔆 Introduction
 
+- **[2026-12]**: **WorldBind** ranks 🥉 **#3 overall** (`76.80`) and 🥇 **#1 in 3D self-consistency among all camera-controlled world models** (`75.75`) on the official **[ORBIA v1.1 Leaderboard](https://orbia-bench.github.io/)** (35 evaluated models, as of Dec 2026).
 - **[2026-12]**: Release inference and WorldBind-Base training code together with **[WorldBind-Fast](https://huggingface.co/TencentARC/WorldBind-Fast)** and **[WorldBind-Base](https://huggingface.co/TencentARC/WorldBind-Base)** model weights.
 
 **WorldBind** is a camera-controlled video world model equipped with a **hybrid surfel-anchored 3D memory** that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on noisy metric 3D proximity, WorldBind tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes via backward warping through surfel depth—suppressing closed-loop drift and preserving fine-grained details across long horizons and repeated revisits.
