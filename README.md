@@ -30,6 +30,7 @@
   <a href="https://arxiv.org/abs/2612.47186"><img src="https://img.shields.io/badge/arXiv-2612.47186-b31b1b?style=plastic" alt="arXiv Paper" height="25"></a> &nbsp;
   <a href="https://huggingface.co/papers/2612.47186"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Daily%20Papers-ffcc00?style=plastic" alt="Hugging Face Daily Papers" height="25"></a> &nbsp;
   <a href="https://jarrentwu1031.github.io/WorldBind/"><img src="https://img.shields.io/badge/Project-Website-31a354?style=plastic" alt="Project Website" height="25"></a> &nbsp;
+  <a href="https://youtu.be/F3cvhYpTSOU"><img src="https://img.shields.io/badge/YouTube-Demo%20Video-ff0000?style=plastic&logo=youtube" alt="Demo Video" height="25"></a> &nbsp;
   <a href="https://huggingface.co/TencentARC/WorldBind-Fast"><img src="https://img.shields.io/badge/%F0%9F%A4%97-WorldBind--Fast-8a2be2?style=plastic" alt="WorldBind-Fast" height="25"></a> &nbsp;
   <a href="https://huggingface.co/TencentARC/WorldBind-Base"><img src="https://img.shields.io/badge/%F0%9F%A4%97-WorldBind--Base-007ec6?style=plastic" alt="WorldBind-Base" height="25"></a> &nbsp;
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-Apache--2.0-f28e2b?style=plastic" alt="License" height="25"></a>
@@ -48,7 +49,7 @@
 
 **WorldBind** is a camera-controlled video world model equipped with a **hybrid surfel-anchored 3D memory** that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on noisy metric 3D proximity, WorldBind tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes via backward warping through surfel depth—suppressing closed-loop drift and preserving fine-grained details across long horizons and repeated revisits.
 
-We release both **[WorldBind-Base](https://huggingface.co/TencentARC/WorldBind-Base)** (50-step diffusion model) and **[WorldBind-Fast](https://huggingface.co/TencentARC/WorldBind-Fast)** (few-step DMD-distilled model for fast inference). Visit the **[Project Page](https://jarrentwu1031.github.io/WorldBind/)** for interactive video comparisons and long-horizon results.
+We release both **[WorldBind-Base](https://huggingface.co/TencentARC/WorldBind-Base)** (50-step diffusion model) and **[WorldBind-Fast](https://huggingface.co/TencentARC/WorldBind-Fast)** (few-step DMD-distilled model for fast inference). Watch the **[Demo Video on YouTube](https://youtu.be/F3cvhYpTSOU)** or visit the **[Project Page](https://jarrentwu1031.github.io/WorldBind/)** for interactive video comparisons and long-horizon results.
 
 ## ⚙️ Setup
 
