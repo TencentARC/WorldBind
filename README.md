@@ -28,6 +28,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.47186"><img src="https://img.shields.io/badge/arXiv-2612.47186-b31b1b?style=plastic" alt="arXiv Paper" height="25"></a> &nbsp;
+  <a href="https://huggingface.co/papers/2612.47186"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Daily%20Papers-ffcc00?style=plastic" alt="Hugging Face Daily Papers" height="25"></a> &nbsp;
   <a href="https://jarrentwu1031.github.io/WorldBind/"><img src="https://img.shields.io/badge/Project-Website-31a354?style=plastic" alt="Project Website" height="25"></a> &nbsp;
   <a href="https://huggingface.co/TencentARC/WorldBind-Fast"><img src="https://img.shields.io/badge/%F0%9F%A4%97-WorldBind--Fast-8a2be2?style=plastic" alt="WorldBind-Fast" height="25"></a> &nbsp;
   <a href="https://huggingface.co/TencentARC/WorldBind-Base"><img src="https://img.shields.io/badge/%F0%9F%A4%97-WorldBind--Base-007ec6?style=plastic" alt="WorldBind-Base" height="25"></a> &nbsp;
@@ -43,7 +44,7 @@
 ## 🔆 Introduction
 
 - **[2026-12]**: **WorldBind** ranks 🥉 **#3 overall** (`76.80`) and 🥇 **#1 in 3D self-consistency among all camera-controlled world models** (`75.75`) on the official **[ORBIA v1.1 Leaderboard](https://orbia-bench.github.io/)** (35 evaluated models, as of Dec 2026).
-- **[2026-12]**: Paper released on **[arXiv (2612.47186)](https://arxiv.org/abs/2612.47186)** along with inference code, WorldBind-Base training code, and **[WorldBind-Fast](https://huggingface.co/TencentARC/WorldBind-Fast)** / **[WorldBind-Base](https://huggingface.co/TencentARC/WorldBind-Base)** model weights.
+- **[2026-12]**: Paper released on **[arXiv (2612.47186)](https://arxiv.org/abs/2612.47186)** and **[Hugging Face Daily Papers](https://huggingface.co/papers/2612.47186)** along with inference code, WorldBind-Base training code, and **[WorldBind-Fast](https://huggingface.co/TencentARC/WorldBind-Fast)** / **[WorldBind-Base](https://huggingface.co/TencentARC/WorldBind-Base)** model weights.
 
 **WorldBind** is a camera-controlled video world model equipped with a **hybrid surfel-anchored 3D memory** that couples explicit 3D surfel geometry with historical keyframe textures. Rather than relying on noisy metric 3D proximity, WorldBind tracks surface correspondences in 2D space, updates 3D surfel geometry only when multi-view rays are consistent, and anchors appearance to trusted earlier keyframes via backward warping through surfel depth—suppressing closed-loop drift and preserving fine-grained details across long horizons and repeated revisits.
 
